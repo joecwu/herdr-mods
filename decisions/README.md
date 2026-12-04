@@ -56,9 +56,9 @@ The file is the source of truth. The message to the session is only a nudge to r
 
 An agent that has the rule in context can still ask in the chat and write no file, and then the
 panel shows nothing. [`hooks/decision-file-guard.py`](hooks/decision-file-guard.py) is a Stop hook
-that catches this: when a reply asks you to decide ("your call", "once you approve", 「請你決定」…)
-and the terminal wrote no pending decision file during that turn, it sends the agent back once to
-write one, or to say that no decision is needed.
+that catches this: when a reply asks you to decide ("your call", "once you approve", "want me
+to…?", 「請你決定」…) and the terminal wrote no pending decision file during that turn, it sends the
+agent back once to write one, or to say that no decision is needed.
 
 ```sh
 mkdir -p ~/.claude/hooks

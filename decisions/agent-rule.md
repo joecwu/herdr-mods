@@ -10,6 +10,10 @@ stopping.
 - There are several workable directions and the choice is theirs to make: scope, trade-offs,
   spending money, publishing, anything hard to undo.
 - You finished a piece of work and need approval for the next step, such as pushing after a commit.
+- A passing offer counts too ("Want me to…?", "Say the word and I'll send it"): if the thing waits
+  on their yes (sending a message for them, publishing, spending money, anything hard to undo), write
+  a decision file instead of asking again and again in the chat. If it does not need their yes, do it
+  and report afterwards; don't ask.
 
 Don't write one when the answer follows from the code, the docs or a sensible default, or when you
 are fully blocked with nothing else to do. Then ask in the chat.

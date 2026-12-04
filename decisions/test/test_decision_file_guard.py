@@ -103,6 +103,36 @@ class GuardTest(unittest.TestCase):
                 self.say(reply)
                 self.assertIsNone(self.run_hook())
 
+    def test_blocks_yes_no_offers_that_wait_on_the_user(self):
+        for reply in [
+            "**等你回的一件。** 要不要在團隊頻道補一則「iOS 已發布」？你說要，我就發。",
+            "**要不要補發。** 我可以在團隊頻道補一則。你要的話，回我一聲就發。",
+            "**還在等你回的一件。** 要不要補一則公告？讀回確認之後，你說一聲就發。",
+            "**等你處理的兩件。**\n- 要不要在團隊頻道補一則「iOS 已發布」？",
+            "需不需要我先把 PR 合併？",
+            "Want me to post the note to the room?",
+            "Shall I merge PR #12 now?",
+            "Let me know if you want the rollout raised to 100%.",
+        ]:
+            with self.subTest(reply=reply):
+                self.say(reply)
+                self.assertIsNotNone(self.run_hook())
+
+    def test_passes_replies_that_only_mention_an_offer(self):
+        for reply in [
+            "現在沒有等你回的事。",
+            "我在等 SRE 讀完事件紀錄，再決定要不要推到 100%。",
+            "它在等我說推或停，設定都還沒動。",
+            "要不要調，由 team-lead 決定。",
+            "好，改成全換。你說要全換，所以 production 也一起做。",
+            "agent 問「要不要發？」，我還沒回。",
+            "No decision is waiting on you.",
+            "I checked whether we should merge it, and merged it.",
+        ]:
+            with self.subTest(reply=reply):
+                self.say(reply)
+                self.assertIsNone(self.run_hook())
+
     def test_still_blocks_a_real_request_after_a_negated_one(self):
         self.say("A 不用你確認。B 有兩個做法，請你決定。")
         self.assertIsNotNone(self.run_hook())

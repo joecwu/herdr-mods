@@ -17,11 +17,16 @@ ASKS = {
     "zh": re.compile(
         "你決定|由你決定|你來決定|你同意的話|你同意後|要你核准|等你核准|需要你核准|請你核准"
         "|等你放行|你放行後|你確認後|等你確認|需要你確認|需要你的決定|等你的決定"
+        # A yes/no offer waits on the user just the same as 「請你決定」.
+        # 等你回的 keeps 的 so PAST does not read 「等你回的一件」 as already answered.
+        "|(要不要|需不需要|是否要)[^。！!\n]{0,60}[？?]"
+        "|等你回[覆答]?的?|你回我|回我一聲|你說一聲|你說要[，,]?\\s*就?(我就|的話)|你要的話"
     ),
     "en": re.compile(
         r"your call|up to you|you decide|for you to decide|need your (decision|approval|go-ahead|sign-off)"
-        r"|(waiting|wait) (for|on) your (decision|approval|go-ahead|confirmation)"
-        r"|once you (approve|confirm|sign off)|if you (approve|agree)",
+        r"|(waiting|wait) (for|on) your (decision|approval|go-ahead|confirmation|reply|answer)"
+        r"|once you (approve|confirm|sign off)|if you (approve|agree)"
+        r"|\b(want me to|shall I|should I)\b[^.!\n]{0,80}\?|let me know (if|whether)|say the word",
         re.I,
     ),
 }

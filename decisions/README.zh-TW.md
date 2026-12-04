@@ -52,7 +52,7 @@ session                         面板                           你
 
 約定就算已經在 agent 的 context 裡，它還是可能只在對話裡問、沒寫決策檔，這時面板上什麼都看不到。
 [`hooks/decision-file-guard.py`](hooks/decision-file-guard.py) 是一個 Stop hook，專門擋這種情況：
-回覆裡有請你決定的句型（「請你決定」「等你核准」、"your call"…），而這個終端在這一輪沒有寫 pending 的決策檔時，
+回覆裡有請你決定的句型（「請你決定」「等你核准」「要不要…？」、"your call"…），而這個終端在這一輪沒有寫 pending 的決策檔時，
 它會把 agent 擋回去一次，要它補寫決策檔，或說明其實不需要決定。
 
 ```sh
